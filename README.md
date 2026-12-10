@@ -50,7 +50,7 @@ chmod +x ./run/run_qemu.sh
 ### Step 2: Run the Script
 
 ```bash
-./run/run_qemu.sh -k <path_to_kernel_image> -r <path_to_rootfs_image>
+./run/run_qemu.sh -k <path_to_kernel_image> -r <path_to_rootfs_image> -i <path_to_initramfs_image>
 ```
 
 ### Example:
