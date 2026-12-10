@@ -56,7 +56,7 @@ chmod +x ./run/run_qemu.sh
 ### Example:
 
 ```bash
-./run/run_qemu.sh -k build/tmp/deploy/images/qemuarm64/Image -r build/tmp/deploy/images/qemuarm64/core-image-selinux-qemuarm64.rootfs.ext4
+./run/run_qemu.sh -k build/tmp/deploy/images/qemuarm64/Image -r build/tmp/deploy/images/qemuarm64/core-image-selinux-qemuarm64.rootfs.ext4 -i build/tmp/deploy/images/qemuarm64/dm-verity-image-initramfs-qemuarm64.cpio.gz
 ```
 
 ---
