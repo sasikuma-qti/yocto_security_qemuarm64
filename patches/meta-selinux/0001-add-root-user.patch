@@ -1,0 +1,31 @@
+From 4cd2423070b60da44ed55c92ea105f82ee0f9843 Mon Sep 17 00:00:00 2001
+From: Sasi Kumar Maddineni <sasikuma@qti.qualcomm.com>
+Date: Thu, 10 Dec 2026 15:23:14 +0530
+Subject: [PATCH] add root user
+
+Enable the root account with a password via the extrausers class so the
+SELinux image is directly loginable (serial console / ssh). The embedded
+hash is SHA-512 crypt of the password 'root' (openssl passwd -6).
+---
+ recipes-security/images/core-image-selinux.bb | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/recipes-security/images/core-image-selinux.bb b/recipes-security/images/core-image-selinux.bb
+index 68bf7ef..82f1536 100644
+--- a/recipes-security/images/core-image-selinux.bb
++++ b/recipes-security/images/core-image-selinux.bb
+@@ -11,4 +11,11 @@ IMAGE_INSTALL = "\
+ 	packagegroup-core-selinux \
+ "
+ 
++# Enable the root account with a password so the image is directly loginable.
++# The hash below is SHA-512 crypt of the password "root" (openssl passwd -6).
++# Regenerate with: openssl passwd -6 '<your-password>'
++# In EXTRA_USERS_PARAMS every literal '$' must be escaped as '\$'.
++inherit extrausers
++EXTRA_USERS_PARAMS = "usermod -p '\$6\$selinux01\$AIAaCuGaw2Fp3OFDAQVv/wEaagsSR4uQhQS0wqkFkW.rBkvgaSoTaqYAB6biVG6OCfHEyp2y0NzYODb5kUws00' root; "
++
+ inherit selinux-image
+-- 
+2.43.0
+

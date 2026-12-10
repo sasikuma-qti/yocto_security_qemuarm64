@@ -1,0 +1,24 @@
+From b64202eada96f17fcf3d542379adb270c67759d3 Mon Sep 17 00:00:00 2001
+From: Sasi Kumar Maddineni <sasikuma@qti.qualcomm.com>
+Date: Thu, 10 Dec 2026 15:23:49 +0530
+Subject: [PATCH] add support for dm-verity
+
+Enable the dm-verity kernel KFEATURE for linux-yocto by appending the
+upstream yocto-kernel-cache feature features/device-mapper/dm-verity.scc
+via KERNEL_FEATURES. This turns on CONFIG_MD / CONFIG_BLK_DEV_DM /
+CONFIG_DM_VERITY in the kernel .config used by the dm-verity image.
+---
+ recipes-kernel/dmverity/linux-yocto_%.bbappend | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 recipes-kernel/dmverity/linux-yocto_%.bbappend
+
+diff --git a/recipes-kernel/dmverity/linux-yocto_%.bbappend b/recipes-kernel/dmverity/linux-yocto_%.bbappend
+new file mode 100644
+index 0000000..bc8a349
+--- /dev/null
++++ b/recipes-kernel/dmverity/linux-yocto_%.bbappend
+@@ -0,0 +1 @@
++KERNEL_FEATURES:append = " features/device-mapper/dm-verity.scc"
+-- 
+2.43.0
+

@@ -2,42 +2,56 @@ header:
   version: 14
 
 repos:
+  # This kas configuration repo itself; holds the patches/ directory.
+  # Disabled as a layer (it has no conf/layer.conf); only used to locate patches.
+  qemuarm64-selinux-overrides:
+    layers:
+      .: disabled
+
   oe-core:
     url: https://github.com/openembedded/openembedded-core
-    refspec: master
+    branch: wrynose
     layers:
       meta:
 
   bitbake:
     url: https://github.com/openembedded/bitbake
-    refspec: master
+    branch: '2.18'
     layers:
       .: disabled
 
   meta-yocto:
     url: https://git.yoctoproject.org/meta-yocto
-    refspec: master
+    branch: wrynose
     layers:
       meta-poky:
 
   meta-python:
     url: https://git.openembedded.org/meta-openembedded/
-    refspec: master
+    branch: wrynose
     layers:
       meta-python:
       meta-oe:
 
   meta-selinux:
-    branch: master
+    branch: wrynose
     url: https://git.yoctoproject.org/meta-selinux
     layers:
       .:
+    patches:
+      0001-add-root-user:
+        repo: qemuarm64-selinux-overrides
+        path: patches/meta-selinux/0001-add-root-user.patch
 
   meta-security:
-    branch: master
+    branch: wrynose
     url: https://git.yoctoproject.org/meta-security
     layers:
       .:
+    patches:
+      0001-add-support-for-dm-verity:
+        repo: qemuarm64-selinux-overrides
+        path: patches/meta-security/0001-add-support-for-dm-verity.patch
 
 machine: qemuarm64
 

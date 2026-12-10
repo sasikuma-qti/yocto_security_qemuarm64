@@ -1,0 +1,77 @@
+header:
+  version: 14
+
+repos:
+  # This kas configuration repo itself; holds the patches/ directory.
+  # Disabled as a layer (it has no conf/layer.conf); only used to locate patches.
+  qemuarm64-selinux-overrides:
+    layers:
+      .: disabled
+
+  oe-core:
+    url: https://github.com/openembedded/openembedded-core
+    branch: wrynose
+    layers:
+      meta:
+
+  bitbake:
+    url: https://github.com/openembedded/bitbake
+    branch: master
+    layers:
+      .: disabled
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: wrynose
+    layers:
+      meta-poky:
+
+  meta-python:
+    url: https://git.openembedded.org/meta-openembedded/
+    branch: wrynose
+    layers:
+      meta-python:
+      meta-oe:
+
+  meta-selinux:
+    branch: wrynose
+    url: https://git.yoctoproject.org/meta-selinux
+    layers:
+      .:
+    patches:
+      0001-add-root-user:
+        repo: qemuarm64-selinux-overrides
+        path: patches/meta-selinux/0001-add-root-user.patch
+
+  meta-security:
+    branch: wrynose
+    url: https://git.yoctoproject.org/meta-security
+    layers:
+      .:
+    patches:
+      0001-add-support-for-dm-verity:
+        repo: qemuarm64-selinux-overrides
+        path: patches/meta-security/0001-add-support-for-dm-verity.patch
+
+machine: qemuarm64
+
+target:
+  - core-image-selinux
+
+local_conf_header:
+  enable-selinux: |
+    DISTRO_FEATURES:append = " selinux"
+  selinux-provider: |
+    PREFERRED_PROVIDER_virtual/refpolicy = "refpolicy-targeted"
+  selinux-status: |
+    DEFAULT_ENFORCING ?= "permissive"
+  selinux-extras: |
+    IMAGE_CMD_TAR:append = " --selinux"
+  image-fstype: |
+    IMAGE_FSTYPES = "ext4"
+  dm-verify: |
+      DM_VERITY_IMAGE = "core-image-selinux"
+      DM_VERITY_IMAGE_TYPE = "ext4"
+      IMAGE_CLASSES += "dm-verity-img"
+      INITRAMFS_IMAGE_BUNDLE = "1"
+      INITRAMFS_IMAGE = "dm-verity-image-initramfs"
