@@ -33,6 +33,12 @@ repos:
     layers:
       .:
 
+  meta-security:
+    branch: master
+    url: https://git.yoctoproject.org/meta-security
+    layers:
+      .:
+
 machine: qemuarm64
 
 target:
@@ -49,3 +55,9 @@ local_conf_header:
     IMAGE_CMD_TAR:append = " --selinux"
   image-fstype: |
     IMAGE_FSTYPES = "ext4"
+  dm-verify: |
+      DM_VERITY_IMAGE = "core-image-selinux"
+      DM_VERITY_IMAGE_TYPE = "ext4"
+      IMAGE_CLASSES += "dm-verity-img"
+      INITRAMFS_IMAGE_BUNDLE = "1"
+      INITRAMFS_IMAGE = "dm-verity-image-initramfs"
