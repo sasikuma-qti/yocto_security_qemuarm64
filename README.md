@@ -1,6 +1,6 @@
 # Yocto Security QEMU ARM64 Setup
 
-This repository provides a setup to build and run a Yocto-based Linux image with SELinux enabled for the QEMU ARM64 virtual machine.
+This repository provides a setup to build and run a Yocto-based Linux image with SELinux and DM-Verity enabled for the QEMU ARM64 virtual machine.
 
 ---
 
@@ -16,12 +16,12 @@ sudo apt install gawk wget git-core diffstat unzip texinfo gcc-multilib build-es
 
 ## Building Yocto SELinux for QEMU ARM64
 
-To build the Yocto SELinux image for QEMU ARM64, follow the steps below:
+To build the Yocto SELinux and DM-Verity image for QEMU ARM64, follow the steps below:
 
 ### Step 1: Navigate to the Project Directory
 
 ```bash
-cd yocto_selinux_qemuarm64
+cd yocto_security_qemuarm64
 ```
 
 ### Step 2: Start the Build Using kas
