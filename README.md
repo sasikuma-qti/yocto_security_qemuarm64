@@ -1,4 +1,4 @@
-# Yocto SELinux QEMU ARM64 Setup
+# Yocto Security QEMU ARM64 Setup
 
 This repository provides a setup to build and run a Yocto-based Linux image with SELinux enabled for the QEMU ARM64 virtual machine.
 
